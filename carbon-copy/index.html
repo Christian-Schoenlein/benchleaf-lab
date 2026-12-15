@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2323">
+  <meta name="description" content="Preview the consequences of deleting old proofs from a photographer’s sample archive. Protect client work and roll back real local changes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Carbon Copy · North Coast</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./type/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><img width="39" height="39" src="./mark.svg" alt="">Carbon Copy</div>
+      <span class="sample">Local sample archive</span>
+      <nav aria-label="Archive tools" id="tools"></nav>
+    </div>
+  </header>
+  <div id="loading" role="status">
+    <noscript>Carbon Copy needs JavaScript and browser storage.</noscript>
+    <p>Opening the sample archive…</p>
+  </div>
+  <main hidden>
+    <section id="board" aria-labelledby="galleryTitle"></section>
+    <div id="desk"><aside id="review" aria-labelledby="reviewTitle"></aside></div>
+    <div id="mobileBar"></div>
+  </main>
+  <dialog id="panel" aria-labelledby="reviewTitle"></dialog>
+  <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+  <div class="sr" id="announcement" role="status"></div>
+</body>
+</html>

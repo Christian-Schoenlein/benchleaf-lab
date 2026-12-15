@@ -20,6 +20,12 @@ Fit a conversation into a fifteen-second slot. Listen to the cut, protect a paus
 
 [Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/first-take/) · [Code and technical notes](first-take/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1vAl3PAH7xB0EOrwi8qMIpt15UYyU7yNa/view?usp=drivesdk)
 
+## [Carbon Copy](https://christian-schoenlein.github.io/benchleaf-lab/carbon-copy/)
+
+Preview what a cleanup would break in a sample photo archive. Protect orders, catch a late one and undo a real batch of local changes.
+
+[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/carbon-copy/) · [Code and technical notes](carbon-copy/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1oTSZap4D0k0FgZLfu0evGdbu5-j8vcuL/view?usp=drivesdk)
+
 ## Running locally
 
 Clone this repository and open a project directory. Follow the short run instructions in its README. No account is needed for the demos.
