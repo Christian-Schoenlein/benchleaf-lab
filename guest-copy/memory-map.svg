@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="730" viewBox="0 0 1080 730" role="img" aria-labelledby="title description">
+  <title id="title">Guest Copy. From note to key.</title>
+  <desc id="description">A choice or removal passes through a transaction on the guest’s current record. The clerk excludes expired facts and sets aside saved preferences when a guest confirms a one-night exception. A disagreement or a weak source stops the offer. An eligible past choice permits a suggestion. Confirmation this visit permits assignment.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#143f33;font-size:21px}
+    .title,.head,.outcome{font-family:Georgia,'Times New Roman',serif;font-weight:bold}
+    .title{font-size:41px;letter-spacing:-1px}
+    .head{font-size:31px}
+    .outcome{font-size:30px}
+    .mark{font-size:17px;font-weight:bold;letter-spacing:2px;fill:#a23624}
+    .cream{fill:#fff6de}
+    .gold{fill:#f4c252}
+    .warning{fill:#a23624}
+    .line{stroke:#143f33;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="1080" height="730" fill="#fcf4dd"/>
+  <rect x="14" y="14" width="1052" height="702" class="line" opacity=".58"/>
+  <text x="54" y="79" class="title">From note to key</text>
+  <text x="914" y="71" text-anchor="end" class="mark">GUEST COPY</text>
+  <g transform="translate(977 68) rotate(-23)" stroke="#623c21" stroke-width="2.3" stroke-linejoin="round" fill="#efb44e">
+    <path d="M-19-6H42V9H35V3H28V12H22V3H-17Z"/>
+    <circle cx="-24" r="15"/><circle cx="-24" r="7" fill="#fcf4dd"/>
+    <path d="M1-7V4M6-7V4"/>
+  </g>
+  <path class="line" d="M54 102H1026"/>
+  <text x="56" y="151" class="head">Write</text>
+  <text x="56" y="189">Keep the guest’s choice for the agreed term.</text>
+  <text x="56" y="221">A desk report can replace only a desk report.</text>
+  <text x="565" y="151" class="head">Forget</text>
+  <text x="565" y="189">Remove one-stay notes at checkout.</text>
+  <text x="565" y="221">Remove saved notes at day 90 or on request.</text>
+  <path class="line" d="M280 241V270M272 262L280 270L288 262M798 241V270M790 262L798 270L806 262"/>
+  <rect x="53" y="280" width="974" height="121" fill="#143f33"/>
+  <g transform="translate(84 310)" stroke="#f4c252" stroke-width="3" fill="none">
+    <rect x="7" width="51" height="61" rx="3"/>
+    <path d="M0 10H15M0 23H15M0 36H15M0 49H15M21 0V61M29 12H49M29 21H49M29 30H43"/>
+  </g>
+  <text x="174" y="331" class="head cream">One current record per guest</text>
+  <text x="174" y="366" class="cream">Check the clock and revision in one transaction. Reject stale decisions.</text>
+  <text x="990" y="329" class="mark gold" text-anchor="end">INDEXEDDB</text>
+  <path class="line" d="M540 409V433M532 425L540 433L548 425"/>
+  <text x="540" y="471" text-anchor="middle" class="head">Read the selected topic</text>
+  <text x="540" y="505" text-anchor="middle">A one-stay answer sets the usual choice aside. A conflicting report still stops the clerk.</text>
+  <path class="line" opacity=".75" d="M540 523V543M168 568V543H912V568M416 568V543M664 568V543"/>
+  <g fill="#143f33">
+    <circle cx="168" cy="568" r="4"/><circle cx="416" cy="568" r="4"/>
+    <circle cx="664" cy="568" r="4"/><circle cx="912" cy="568" r="4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="168" y="607">Missing or below 70</text>
+    <text x="168" y="658" class="outcome warning">Ask</text>
+    <text x="416" y="607">Notes disagree</text>
+    <text x="416" y="658" class="outcome warning">Pause and ask</text>
+    <text x="664" y="607">Past answer, 70+</text>
+    <text x="664" y="658" class="outcome">Offer</text>
+    <text x="912" y="607">Confirmed this visit</text>
+    <text x="912" y="658" class="outcome">Assign</text>
+  </g>
+</svg>

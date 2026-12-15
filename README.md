@@ -32,6 +32,12 @@ Run a paper theatre with four live workers. Approve a flying whale or stop an un
 
 [Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/house-lights/) · [Code and technical notes](house-lights/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1cZuLQp56-CemNtPFxeb7c-1LXoZELm0-/view?usp=drivesdk)
 
+## [Guest Copy](https://christian-schoenlein.github.io/benchleaf-lab/guest-copy/)
+
+A hotel clerk has two conflicting notes about a returning guest. See what survives a stay and what disappears when she asks to forget it.
+
+[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/guest-copy/) · [Code and technical notes](guest-copy/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1IJ4_LSqqRmF-8As7_Zwea75ABgoWTuhd/view?usp=drivesdk)
+
 ## Running locally
 
 Clone this repository and open a project directory. Follow the short run instructions in its README. No account is needed for the demos.
