@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf8ee">
+<meta name="description" content="Send a mailboat across the islands. Change a channel or a collection time and compare the dispatcher with a fixed timetable. An interactive planning simulation.">
+<title>Tide Turn · Island mail service</title>
+<link rel="icon" href="art/mark.svg">
+<link rel="preload" as="image" href="art/harbour.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="art/fraunces.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="art/dm-sans.woff2">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true" focusable="false"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M5 6l8 6-8 6M18 5v14"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M4.6 8a8.3 8.3 0 1 1-.7 6M4 3v6h6"/></symbol>
+<symbol id="logbook" viewBox="0 0 24 24"><path d="M4 4c3-1 6-1 8 1 2-2 5-2 8-1v15c-3-1-6-1-8 1-2-2-5-2-8-1zM12 5v15"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+<symbol id="crossing" viewBox="0 0 24 24"><path d="M1 17q2-2 5 0t6 0 6 0 5 0M3 4h18v7H3zM6 11v4m12-4v4M9 4l-3 7m9-7-3 7m9-7-3 7"/></symbol>
+<symbol id="late" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="bad" viewBox="0 0 24 24"><path d="M3 7h3l12-3v12L6 13H3zM7 14l2 6h4l-2-6M21 7v6M6 7v6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</defs></svg>
+<div class="outer">
+<header>
+  <div class="brand"><img src="art/mark.svg" width="43" height="43" alt="">Tide Turn</div>
+  <div class="service">Island mail service</div>
+  <div class="spacer"></div>
+  <button class="text-btn" id="guide"><svg><use href="#logbook"/></svg>How it works</button>
+  <button class="outline" id="reset"><svg><use href="#redo"/></svg>Reset</button>
+</header>
+<noscript>This interactive boat simulation requires JavaScript. No server or account is needed.</noscript>
+<main>
+<section class="chart-stack" aria-label="Voyage">
+  <div class="glass">
+    <div id="chart" role="img" aria-label="Island map of the mail route">
+      <svg class="map" viewBox="0 0 920 568" aria-hidden="true">
+        <defs>
+          <g id="ship">
+            <ellipse cx="-2" cy="4" rx="22" ry="12" fill="#0b363f" opacity=".22"/>
+            <path d="M-20-11Q6-15 26 0 7 14-20 11L-22 0Z" fill="currentColor" stroke="#fff9e8" stroke-width="5"/>
+            <path d="M-20-11Q6-15 26 0 7 14-20 11L-22 0Z" fill="currentColor" stroke="#183e48" stroke-width="1.6"/>
+            <path d="M-16-7H-7V7H-16z" fill="#364b51"/><path d="M-16-4h9m-9 4h9m-9 4h9" stroke="#b89971" stroke-width="2"/>
+            <path d="M-6-9H5L10-6V6L5 9H-6Z" fill="#fff3d4" stroke="#133d45" stroke-width="1.3"/>
+            <path d="M4-7l4 2V5L4 7ZM-4-7H2V-5H-4ZM-4 5H2V7H-4Z" fill="#163946"/>
+            <circle cx="15" r="1.8" fill="#ffe89e"/>
+          </g>
+          <g id="wake"><path d="M-27-9l-25-5m25 23-25 5M-31-3l-13-1m13 7-13 1" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></g>
+        </defs>
+        <g id="paths"></g>
+        <g id="tags"></g>
+        <g id="dangers"></g>
+        <g id="boats"></g>
+      </svg>
+      <div class="time-badge"><svg><use href="#late"/></svg><time id="at">08:10</time></div>
+      <div class="bag-badge"><svg><use href="#mail"/></svg><span id="bags">1 of 3 aboard</span></div>
+      <div id="flag" hidden></div>
+    </div>
+    <div class="helm">
+      <button id="sail" class="primary"><svg><use href="#play"/></svg>Play demo</button>
+      <button id="step" class="control" title="Advance to next decision" aria-label="Advance to next decision"><svg><use href="#next"/></svg></button>
+      <div class="progress"><div id="scale"><div id="bar"></div><i id="trainMark"></i></div><div class="ends"><span>08:10</span><strong id="lineEnd">Train at 08:52</strong></div></div>
+      <button id="speed" class="control" title="Change playback speed" aria-label="1× playback. Change speed">1×</button>
+    </div>
+  </div>
+  <section class="deck" aria-label="Voyage history">
+    <div class="deck-top"><h2>Dispatch log</h2><button class="text-btn" id="save"><svg><use href="#download"/></svg>Save log</button></div>
+    <div id="history"></div>
+  </section>
+</section>
+<section class="desk" aria-labelledby="job">
+  <div class="eyebrow"><span class="station"></span> Morning dispatch</div>
+  <h1 id="job">Catch the 08:52</h1>
+  <p id="objective">Get all three mailbags to Rail Pier. Only the orange boat can change its route.</p>
+  <div id="comparison"></div>
+  <div class="events">
+    <div class="events-title"><h2 id="radio">Change the conditions</h2><button class="text-btn" id="custom"><svg><use href="#tune"/></svg>Custom</button></div>
+    <div id="reports"></div>
+  </div>
+  <div class="statusline" id="status" role="status"></div>
+</section>
+</main>
+<footer><span>Tide Turn &nbsp;·&nbsp; A planning simulation</span><button id="about">About the route engine</button></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialogtop"><h2 id="dialogTitle"></h2><button id="closeDialog" class="control" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<script type="module" src="deck.mjs"></script>
+</body></html>
