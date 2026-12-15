@@ -6,7 +6,7 @@ Working experiments in agent behaviour by Christian Schönlein at Benchleaf. Eac
 
 Change a channel mid-trip. Compare an adaptive mailboat dispatcher with its original timetable, including a case where changing course loses time.
 
-[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/tide-turn/) · [Code and technical notes](tide-turn/README.md)
+[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/tide-turn/) · [Code and technical notes](tide-turn/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1rhQ3W_iTxAO2Sub9zNRkze-p7lzJLOcn/view?usp=drivesdk)
 
 ## [Second Pull](https://christian-schoenlein.github.io/benchleaf-lab/second-pull/)
 

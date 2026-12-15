@@ -1,6 +1,6 @@
 # Tide Turn
 
-[Dispatch the mailboats](https://christian-schoenlein.github.io/benchleaf-lab/tide-turn/)
+[Dispatch the mailboats](https://christian-schoenlein.github.io/benchleaf-lab/tide-turn/) · [Watch the 90-second walkthrough](https://drive.google.com/file/d/1rhQ3W_iTxAO2Sub9zNRkze-p7lzJLOcn/view?usp=drivesdk)
 
 Two boats leave Anchor Bay with the same bag of mail. Both skippers hear exactly the same harbour reports. Only the orange boat can change the order of its stops. Can it collect the rest of the mail and make the 08:52 train?
 
@@ -73,4 +73,4 @@ The test I would put on a release dashboard is minutes lost to unnecessary chang
 
 ## Credits
 
-An original Benchleaf experiment built and tested with OpenAI Codex (GPT-6.3 Astra), including the vector chart artwork. The live planner is deterministic and uses no model service. DM Sans and Fraunces are distributed under their [respective](art/dm-sans.txt) [font licences](art/fraunces.txt).
+An original Benchleaf experiment built and tested with OpenAI Codex (GPT-6.3 Astra), including the vector chart artwork. The live planner is deterministic and uses no model service. The walkthrough records this app, with an original synthesized score and a stock synthetic narrator from Gemini TTS. DM Sans and Fraunces are distributed under their [respective](art/dm-sans.txt) [font licences](art/fraunces.txt).
