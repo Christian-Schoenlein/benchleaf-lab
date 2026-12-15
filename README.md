@@ -14,6 +14,12 @@ Run a letterpress shop for a week. Accept or pass on rush work, see who comes ba
 
 [Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/second-pull/) · [Code and technical notes](second-pull/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1NMuRyXiaG-13eLXIsJMVBWDy-NOuen3f/view?usp=drivesdk)
 
+## [First Take](https://christian-schoenlein.github.io/benchleaf-lab/first-take/)
+
+Fit a conversation into a fifteen-second slot. Listen to the cut, protect a pause and take home the exact edit you reviewed.
+
+[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/first-take/) · [Code and technical notes](first-take/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1vAl3PAH7xB0EOrwi8qMIpt15UYyU7yNa/view?usp=drivesdk)
+
 ## Running locally
 
 Clone this repository and open a project directory. Follow the short run instructions in its README. No account is needed for the demos.

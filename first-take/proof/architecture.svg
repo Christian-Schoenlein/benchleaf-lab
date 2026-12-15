@@ -1,0 +1,56 @@
+<svg viewBox="0 0 1060 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
+<title id="title">How a pause becomes a decision</title>
+<desc id="description">Sound and the radio slot feed a two-state acoustic model and a duration planner. One cut goes to a human. Approved decisions rebuild a WAV. Edits feed back into the plan.</desc>
+<rect width="1060" height="310" fill="#f7f5ec"/>
+<g fill="#202820" font-family="system-ui, sans-serif">
+<text x="133" y="42" text-anchor="middle" fill="#202820" font-size="21" font-weight="680">Tape and slot</text>
+<text x="133" y="182" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">16.35 s of sound</text>
+<text x="133" y="207" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">15 s on air</text>
+<path d="M241 104h47m-10 -9 10 9-10 9" stroke="#b43e16" stroke-width="2.5" fill="none"/>
+<text x="398" y="42" text-anchor="middle" fill="#202820" font-size="21" font-weight="680">Infer intent</text>
+<text x="398" y="182" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">Learn the noise floor.</text>
+<text x="398" y="207" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">Plan for the clock.</text>
+<path d="M506 104h47m-10 -9 10 9-10 9" stroke="#b43e16" stroke-width="2.5" fill="none"/>
+<text x="663" y="42" text-anchor="middle" fill="#202820" font-size="21" font-weight="680">One decision</text>
+<text x="663" y="182" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">Hear both versions.</text>
+<text x="663" y="207" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">Keep the beat or cut it.</text>
+<path d="M771 104h47m-10 -9 10 9-10 9" stroke="#b43e16" stroke-width="2.5" fill="none"/>
+<text x="928" y="42" text-anchor="middle" fill="#202820" font-size="21" font-weight="680">Action</text>
+<text x="928" y="182" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">Rebuild from source.</text>
+<text x="928" y="207" text-anchor="middle" fill="#202820" font-size="17" font-weight="420">Save a 15 s WAV.</text>
+<path d="M37 103v4M39 91v28M41 81v48M43 70v70M45 65v80M47 67v76M49 68v74M51 71v68M53 82v46M55 96v18M57 102v6M59 103v4M61 103v4M63 103v4M65 103v4M67 103v4M69 103v4M71 102v6M73 103v4M75 103v4M77 103v4M79 102v6M81 77v56M83 92v26M85 91v28M87 74v62M89 72v66M91 67v76M93 76v58M95 76v58M97 78v54M99 87v36M101 89v32M103 101v8M105 103v4M107 102v6M109 103v4M111 102v6M113 101v8M115 92v26M117 74v62M119 72v66M121 73v64M123 67v76M125 68v74M127 68v74M129 73v64M131 67v76M133 69v72M135 101v8M137 102v6M139 102v6M141 101v8M143 100v10M145 99v12M147 100v10M149 101v8M151 95v20M153 69v72M155 69v72M157 74v62M159 74v62M161 94v22M163 67v76M165 68v74M167 77v56M169 91v28M171 99v12M173 102v6M175 103v4M177 102v6M179 103v4M181 103v4M183 101v8M185 99v12M187 97v16M189 102v6M191 97v16M193 73v64M195 78v54M197 66v78M199 72v66M201 63v84M203 71v68M205 73v64M207 74v62M209 86v38M211 80v50M213 71v68M215 67v76M217 71v68M219 70v70M221 76v58M223 79v52M225 94v22M227 103v4" stroke="#202820" stroke-width="1.6"/>
+<rect x="302" y="141" width="5" height="4" fill="#c74a1c"/>
+<rect x="309" y="145" width="5" height="0" fill="#c74a1c"/>
+<rect x="316" y="141" width="5" height="4" fill="#c74a1c"/>
+<rect x="323" y="141" width="5" height="4" fill="#c74a1c"/>
+<rect x="330" y="69" width="5" height="76" fill="#c74a1c"/>
+<rect x="337" y="61" width="5" height="84" fill="#c74a1c"/>
+<rect x="344" y="100" width="5" height="45" fill="#c74a1c"/>
+<rect x="351" y="114" width="5" height="31" fill="#c74a1c"/>
+<rect x="358" y="106" width="5" height="39" fill="#c74a1c"/>
+<rect x="365" y="122" width="5" height="23" fill="#202820"/>
+<rect x="372" y="125" width="5" height="20" fill="#202820"/>
+<rect x="379" y="123" width="5" height="22" fill="#202820"/>
+<rect x="386" y="110" width="5" height="35" fill="#202820"/>
+<rect x="393" y="109" width="5" height="36" fill="#202820"/>
+<rect x="400" y="111" width="5" height="34" fill="#202820"/>
+<rect x="407" y="118" width="5" height="27" fill="#202820"/>
+<rect x="414" y="116" width="5" height="29" fill="#202820"/>
+<rect x="421" y="112" width="5" height="33" fill="#202820"/>
+<rect x="428" y="104" width="5" height="41" fill="#202820"/>
+<rect x="435" y="101" width="5" height="44" fill="#202820"/>
+<rect x="442" y="107" width="5" height="38" fill="#202820"/>
+<rect x="449" y="111" width="5" height="34" fill="#202820"/>
+<rect x="456" y="104" width="5" height="41" fill="#202820"/>
+<rect x="463" y="113" width="5" height="32" fill="#202820"/>
+<rect x="470" y="105" width="5" height="40" fill="#202820"/>
+<rect x="477" y="117" width="5" height="28" fill="#202820"/>
+<rect x="484" y="136" width="5" height="9" fill="#202820"/>
+<rect x="491" y="145" width="5" height="0" fill="#202820"/>
+<path d="M568 103v4M570 103v4M572 103v4M574 102v6M576 95v20M578 85v40M580 81v48M582 80v50M584 81v48M586 81v48M588 69v72M590 71v68M592 70v70M594 63v84M596 66v78M598 66v78M600 66v78M602 67v76M604 88v34M606 79v52M608 70v70M610 77v56M612 84v42M614 81v48M616 82v46M618 96v18M620 98v14M622 101v8M624 102v6M626 103v4M628 103v4M630 103v4M632 103v4M634 102v6M636 103v4M638 103v4M640 103v4M642 103v4M644 103v4M646 103v4M648 103v4M650 103v4M652 103v4M654 103v4M656 103v4M658 103v4M660 103v4M662 103v4M664 103v4M666 102v6M668 103v4M670 103v4M672 103v4M674 103v4M676 103v4M678 103v4M680 103v4M682 103v4M684 103v4M686 103v4M688 102v6M690 77v56M692 76v58M694 89v32M696 101v8M698 97v16M700 91v28M702 90v30M704 93v24M706 93v24M708 73v64M710 76v58M712 81v48M714 71v68M716 73v64M718 68v74M720 66v78M722 80v50M724 77v56M726 75v60M728 80v50M730 75v60M732 77v56M734 75v60M736 79v52M738 83v44M740 86v38M742 86v38M744 87v36M746 88v34M748 93v24M750 94v22M752 101v8M754 102v6M756 102v6" stroke="#202820" stroke-width="1.6"/>
+<path d="M636 63H680V147H636Z" fill="#fae5d4" fill-opacity=".72" stroke="#c74a1c" stroke-width="1.5"/><path d="M636 105h44" stroke="#c74a1c" stroke-width="3"/>
+<text x="926" y="118" text-anchor="middle" fill="#202820" font-size="37" font-weight="650">15.00 s</text>
+<path d="M863 130Q918 125 987 128" stroke="#c74a1c" stroke-width="4" fill="none"/>
+<path d="M663 225v13q0 12 -12 12H410q-12 0 -12 -12v-13m-8 9 8-9 8 9" stroke="#b43e16" stroke-width="2" fill="none"/>
+<text x="530" y="284" text-anchor="middle" fill="#973a1a" font-size="17" font-weight="580">Each choice changes the next plan.</text>
+</g></svg>
