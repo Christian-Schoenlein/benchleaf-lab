@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16141f">
+  <meta name="description" content="Run four simulated stage agents in a live miniature theatre. Clear cues and trace what happened behind the curtain.">
+  <title>House Lights · The Moon Ferry</title>
+  <link rel="icon" href="./marquee.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./lights.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="go" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3.2L20 11Q21 12 20 13L8 20.8Q6 22 6 20Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="kill" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M4.6 8a8.6 8.6 0 1 1-.7 6M3 4v5h5m4-2v5l3 2"/></symbol>
+    <symbol id="fault" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 15V9h4l5-5v16l-5-5ZM16 10l5 5m-5 0 5-5"/></symbol>
+    <symbol id="listen" viewBox="0 0 24 24"><path d="M3 15V9h4l5-5v16l-5-5ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="yes" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="rail" viewBox="0 0 24 24"><path d="M4 3v18h16V3ZM4 5q8-2 16 0M4 16q5-2 6-11m10 11q-5-2-6-11M4 15l4 6m12-6-4 6"/></symbol>
+    <symbol id="beam" viewBox="0 0 24 24"><path d="m4 5 10 5 2 3-4 7-3-1-7-8ZM6 6l1-3 7 2-1 4M17 8l2-2m0 6h3m-6 5 3 2"/></symbol>
+    <symbol id="pit" viewBox="0 0 24 24"><path d="M8 16V6l12-3v12M8 9l12-3"/><ellipse cx="5" cy="17" rx="3" ry="2.7"/><ellipse cx="17" cy="15" rx="3" ry="2.7"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="10" width="13" height="10" rx="2"/><circle cx="5.6" cy="6.8" r="3.1"/><circle cx="12" cy="6" r="3.8"/><path d="M15 13l7-3v10l-7-3Z"/></symbol>
+  </svg>
+
+  <header>
+    <h1><img src="./marquee.svg" alt="" width="40" height="36">House Lights</h1>
+    <span class="byline">Agent rehearsal</span>
+    <nav aria-label="Show controls">
+      <button id="incident"><svg><use href="#fault"/></svg>Test incident</button>
+      <button id="export"><svg><use href="#download"/></svg>Export log</button>
+      <button id="hold" class="outline"><svg><use href="#pause"/></svg><span>Hold show</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="deck">
+      <section class="theatre" aria-labelledby="name">
+        <canvas id="stage" role="img" aria-label="The Moon Ferry crossing a miniature sea"></canvas>
+        <div class="plaque">
+          <h2 id="name">The Moon Ferry</h2>
+          <span id="clock" aria-label="Elapsed show time">00:00</span>
+          <button id="audio" aria-pressed="false"><svg><use href="#muted"/></svg><span>Listen</span></button>
+        </div>
+      </section>
+      <section class="console" aria-label="Approvals and budget">
+        <div id="ticket" class="ticket">
+          <div class="head">
+            <span id="queueLabel">Cue desk</span>
+            <div class="pager" id="pager" hidden>
+              <button id="previous" aria-label="Previous pending cue"><svg><use href="#left"/></svg></button>
+              <span id="index"></span>
+              <button id="next" aria-label="Next pending cue"><svg><use href="#right"/></svg></button>
+            </div>
+          </div>
+          <div class="copy" aria-live="polite">
+            <h2 id="cueTitle">Taking places</h2>
+            <p id="reason">The crew is reading the show book.</p>
+          </div>
+          <div id="actions"></div>
+        </div>
+        <div class="instrument">
+          <div>
+            <div class="small">Simulated spend</div>
+            <strong id="spend">$0.0000</strong><span> / $0.50</span>
+          </div>
+          <canvas id="meter" width="320" height="146" role="img" aria-label="Fraction of the simulated show budget used"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <section class="crew" aria-label="Live agent controls">
+      <div class="columns">
+        <label class="picker">
+          <select id="team" aria-label="Filter by crew">
+            <option value="all">All agents</option>
+            <option value="Stage">Stage</option>
+            <option value="Sound &amp; film">Sound &amp; film</option>
+          </select>
+          <svg><use href="#down"/></svg>
+        </label>
+        <span>State</span>
+        <span>Latest cue</span>
+        <span>Simulated usage</span>
+        <span>Controls</span>
+      </div>
+      <div id="members"></div>
+    </section>
+    <noscript>House Lights needs JavaScript to run the stage agents.</noscript>
+  </main>
+
+  <dialog id="modal" aria-labelledby="replayName">
+    <div class="heading">
+      <h2 id="replayName"></h2>
+      <button id="dismiss" aria-label="Close replay"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="replayBody">
+      <div>
+        <div class="replayFrame">
+          <canvas id="replayStage" role="img" aria-label="Reconstructed stage at this event"></canvas>
+          <span id="previewLabel" hidden>Rejected preview</span>
+        </div>
+        <div class="replayNav">
+          <button id="back" aria-label="Previous event"><svg><use href="#left"/></svg></button>
+          <button id="run"><svg><use href="#go"/></svg><span>Play trail</span></button>
+          <button id="ahead" aria-label="Next event"><svg><use href="#right"/></svg></button>
+          <span id="position"></span>
+        </div>
+        <article class="card">
+          <div id="entryKind"></div>
+          <h3 id="entryTitle"></h3>
+          <p id="entryReason"></p>
+          <p id="cause"></p>
+          <p id="cost"></p>
+          <button id="preview" class="outline" hidden>Preview rejected cue</button>
+        </article>
+      </div>
+      <div>
+        <div class="logHead">Latest events <span>Show clock held</span></div>
+        <div id="events"></div>
+      </div>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <script type="module" src="./desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<svg viewBox="0 0 1112 482" width="1112" height="482" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name description">
+  <title id="name">Control flow for The Moon Ferry</title>
+  <desc id="description">Four browser workers propose cues. The booth checks role and policy and requests an operator vote where needed. Applied patches reach the stage. Replay and export read the same event log.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 6 3 0 6Z" fill="#ecc182"/>
+    </marker>
+    <style>
+      .box{fill:#232130;stroke:#494457;stroke-width:1.5}
+      .flow{fill:none;stroke:#ecc182;stroke-width:2;marker-end:url(#arrow)}
+      .label{font:17px sans-serif;fill:#d0c9d9}
+      .heading{font:27px Georgia,serif;fill:#fff0d6}
+      .brass{font:16px monospace;fill:#f4c888}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1110" height="480" rx="18" fill="#15141f"/>
+  <rect x="29" y="40" width="220" height="402" rx="14" class="box"/>
+  <text x="54" y="85" class="heading">Web Workers</text>
+  <text x="54" y="135" class="brass">Stage</text>
+  <text x="78" y="173" class="label">Scenery</text>
+  <text x="78" y="211" class="label">Lighting</text>
+  <text x="54" y="267" class="brass">Sound &amp; film</text>
+  <text x="78" y="305" class="label">Score</text>
+  <text x="78" y="343" class="label">Projection</text>
+  <g fill="#9cd5c1">
+    <circle cx="59" cy="167" r="5"/><circle cx="59" cy="205" r="5"/>
+    <circle cx="59" cy="299" r="5"/><circle cx="59" cy="337" r="5"/>
+  </g>
+  <path d="M54 377H223" stroke="#494457"/>
+  <text x="54" y="412" class="label">One job per role</text>
+  <path class="flow" d="M249 176H392"/>
+  <text x="321" y="158" class="brass" text-anchor="middle">Proposals</text>
+  <path class="flow" d="M392 294H249"/>
+  <text x="321" y="324" class="brass" text-anchor="middle">Snapshots</text>
+  <rect x="394" y="40" width="286" height="264" rx="14" class="box"/>
+  <text x="421" y="85" class="heading">Control booth</text>
+  <text x="421" y="129" class="label">Check worker and task</text>
+  <text x="421" y="166" class="label">Meter the proposal</text>
+  <text x="421" y="202" class="label">Apply cue policy</text>
+  <path d="M421 228H653" stroke="#494457"/>
+  <text x="421" y="270" class="brass">Recheck on release</text>
+  <path class="flow" d="M680 95H837"/>
+  <text x="759" y="77" class="brass" text-anchor="middle">Live events</text>
+  <path class="flow" d="M838 171H681"/>
+  <text x="759" y="202" class="brass" text-anchor="middle">Commands</text>
+  <rect x="839" y="40" width="244" height="182" rx="14" fill="#f5e4c4"/>
+  <g fill="#302536">
+    <text x="865" y="85" font-family="Georgia,serif" font-size="27">Operator UI</text>
+    <path d="M865 109H1056" stroke="#715b57" stroke-dasharray="4 4"/>
+    <text x="865" y="149" font-family="sans-serif" font-size="17">Approval queue</text>
+    <text x="865" y="184" font-family="sans-serif" font-size="17">Pause or kill a role</text>
+  </g>
+  <path class="flow" d="M680 265H759Q774 265 774 280V347Q774 362 789 362H837"/>
+  <text x="695" y="307" class="brass">Stage</text>
+  <text x="695" y="328" class="brass">patch</text>
+  <rect x="839" y="282" width="244" height="160" rx="14" class="box"/>
+  <text x="865" y="329" class="heading">Live stage</text>
+  <text x="865" y="370" class="label">Canvas puppetry</text>
+  <text x="865" y="405" class="label">Web Audio score</text>
+  <path class="flow" d="M537 304V349"/>
+  <rect x="394" y="351" width="286" height="91" rx="14" class="box"/>
+  <text x="421" y="387" class="heading">Event log</text>
+  <text x="421" y="418" class="label">Replay and JSON export</text>
+</svg>

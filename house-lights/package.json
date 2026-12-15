@@ -1,0 +1,6 @@
+{
+  "name": "house-lights",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
