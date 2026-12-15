@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="438" viewBox="0 0 944 438" role="img" aria-labelledby="t d">
+  <title id="t">From print request to audit</title>
+  <desc id="d">A proposed print run passes through an attribution check. The desk can only draft a question. The question and recorded decision commit in one transaction. Reloading replays the rules and verifies the stored files.</desc>
+  <rect width="944" height="438" fill="#faf3df"/>
+  <defs>
+    <g id="circle" stroke="#bd2d1f" stroke-width="2.1" fill="none" stroke-linecap="round">
+      <path d="M11 -16C-31 -21 -25 24 6 16C31 10 23 -19 -3 -17M-5 17Q-20 17 -20 1"/>
+    </g>
+    <path id="arrow" stroke="#bd2d1f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none" d="M0 0H43M34 -6L43 0L34 7"/>
+    <path id="divider" stroke="#bdb9ac" d="M0 103V302"/>
+  </defs>
+  <g fill="#191a16">
+    <text x="30" y="52" font-family="Georgia, serif" font-weight="bold" font-size="32" letter-spacing="-1">The Bellwether</text>
+    <text x="912" text-anchor="end" y="48" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="2.2" font-size="15">ONE LOCAL DECISION</text>
+    <path stroke="currentColor" stroke-width="3" d="M30 68H914"/>
+    <path stroke="currentColor" d="M30 74H914"/>
+    <use href="#divider" x="236"/><use href="#divider" x="468"/><use href="#divider" x="698"/>
+    <g font-family="Arial, sans-serif" font-weight="bold" stroke="none" font-size="17" text-anchor="middle" fill="#b32a19">
+      <use href="#circle" x="51" y="120"/><text x="51" y="126">1</text>
+      <use href="#circle" x="282" y="120"/><text x="282" y="126">2</text>
+      <use href="#circle" x="513" y="120"/><text x="513" y="126">3</text>
+      <use href="#circle" x="744" y="120"/><text x="744" y="126">4</text>
+    </g>
+    <use href="#arrow" x="162" y="121"/><use href="#arrow" x="393" y="121"/><use href="#arrow" x="624" y="121"/>
+    <g font-family="Georgia, serif" font-size="28" font-weight="bold" letter-spacing="-.5">
+      <text x="30" y="177">Inputs</text>
+      <text x="261" y="177">Signals</text>
+      <text x="492" y="177">Decision</text>
+      <text x="723" y="177">Audit</text>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="17">
+      <text x="30" y="213">Proposal + desk facts</text>
+      <text x="30" y="237">Prior actions in run</text>
+      <text x="261" y="213">Trace each report.</text>
+      <text x="261" y="237">Assess the risk.</text>
+      <text x="492" y="213">The first matching</text>
+      <text x="492" y="237">desk rule wins.</text>
+      <text x="723" y="213">Inputs + rule trace</text>
+      <text x="723" y="237">Outcome + file hash</text>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ae2718">
+      <text x="30" y="288">Print 6,000 copies</text>
+      <text x="261" y="288">3 reports, 1 origin</text>
+      <text x="492" y="288">Ask the station</text>
+      <text x="723" y="288">Save the question</text>
+    </g>
+    <rect x="30" y="330" width="884" height="82" fill="#191a16"/>
+    <g fill="#fffae9" font-family="Arial, sans-serif" font-size="17">
+      <text x="51" y="364" font-weight="bold">One IndexedDB transaction saves the decision and its permitted local output.</text>
+      <text x="51" y="390">On reload, the desk replays the policy and checks the SHA-256 chain against stored documents.</text>
+    </g>
+  </g>
+</svg>

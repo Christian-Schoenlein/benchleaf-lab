@@ -38,6 +38,12 @@ A hotel clerk has two conflicting notes about a returning guest. See what surviv
 
 [Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/guest-copy/) · [Code and technical notes](guest-copy/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1IJ4_LSqqRmF-8As7_Zwea75ABgoWTuhd/view?usp=drivesdk)
 
+## [Hold the Front](https://christian-schoenlein.github.io/benchleaf-lab/hold-the-front/)
+
+Three papers cite the same claim. Follow it back to its source and decide whether to print the night train story.
+
+[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/hold-the-front/) · [Code and technical notes](hold-the-front/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1XASvN9eVlgA-lEYvrARGsyYrkKU1nSGN/view?usp=drivesdk)
+
 ## Running locally
 
 Clone this repository and open a project directory. Follow the short run instructions in its README. No account is needed for the demos.
