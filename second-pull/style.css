@@ -1,0 +1,426 @@
+@font-face {
+  font-family: DM;
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --ink: #22224d;
+  --paper: #fff1d2;
+  --red: #e84932;
+  --rust: #b62f22;
+  --dim: #575473;
+  --quiet: #d7c8b3;
+  --cream: #fff8e4;
+  --gold: #ffc148;
+  --rule: 2px solid var(--ink);
+  --pad: clamp(24px, 2.45vw, 42px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.35 DM, sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+main { width: min(91%, 1472px); margin: 0 auto; padding: 1.55vw 0 16px }
+button, input { font: inherit; color: inherit }
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .12s, color .12s, box-shadow .12s, transform .12s;
+  touch-action: manipulation;
+}
+:focus-visible { outline: 3px solid #126d84; outline-offset: 3px }
+button:disabled { cursor: default }
+button svg { flex: none }
+button:not(:disabled):active { transform: translateY(2px) }
+.quiet:not(:disabled):hover, .journal-head:hover, .latest:hover, .record:hover, .job:hover, .transaction:hover {
+  color: var(--rust);
+}
+.sr {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  clip-path: inset(50%);
+}
+h2, h3, .clock, .close-total { letter-spacing: -.055em; font-weight: 850; line-height: 1.08 }
+h2 { font-size: clamp(24px, 1.9vw, 31px) }
+h3 { font-size: clamp(21px, 1.6vw, 26px) }
+time, .figure b, .close-total, dd { font-variant-numeric: tabular-nums }
+.small, small { font-size: 14px; color: var(--dim); font-weight: 550; display: block }
+.solid, .outline {
+  border: var(--rule);
+  border-radius: 7px;
+  padding: 0 16px;
+  height: clamp(44px, 3.13vw, 50px);
+  line-height: 1;
+  background: var(--paper);
+  font-weight: 800;
+}
+.solid {
+  box-shadow: 3px 4px var(--ink);
+  background: #d53a27;
+  color: #fffdf2;
+  font-size: 18px;
+}
+.solid:not(:disabled):hover { background: #bc3022; transform: translateY(-2px); box-shadow: 3px 6px var(--ink) }
+.solid:not(:disabled):active { transform: translate(2px, 3px); box-shadow: 1px 1px var(--ink) }
+.outline:not(:disabled):hover { background: #ffe3a9 }
+.outline:disabled, .solid:disabled, .quiet:disabled { opacity: .53 }
+#notice { margin: 10px 0; color: var(--rust) }
+#mast, .tools, .bar, .transport, .reel, .clock, .days, .bench-tools,
+.desk-heading, footer, footer div, .request-title, .ticket, .job-lead, .modal-head, .event-lead {
+  display: flex;
+  align-items: center;
+}
+#mast {
+  gap: clamp(22px, 2vw, 36px);
+  padding: 0 0 clamp(16px, 1.28vw, 24px);
+  border-bottom: 4px solid;
+}
+.sign { display: block; width: clamp(225px, 19.8vw, 325px) }
+#mast p { font-size: clamp(15px, 1.12vw, 18px); font-weight: 570; line-height: 1.25; letter-spacing: -.025em }
+.tools { margin-left: auto; gap: clamp(18px, 1.95vw, 32px) }
+.tools button, .transport, .bench-tools, .quiet { font-size: clamp(14px, 1.06vw, 17px) }
+.bar {
+  min-height: clamp(84px, 6.35vw, 106px);
+  gap: clamp(24px, 3.3vw, 58px);
+  justify-content: space-between;
+  border-bottom: var(--rule);
+}
+.clock { font-size: clamp(28px, 2.24vw, 37px); gap: .45em; flex: none; min-width: 7.6em }
+.clock strong { font-weight: 850 }
+.clock time { color: var(--rust); font-weight: 730 }
+.days { flex: 1; gap: 7px; max-width: 450px }
+.day {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(14px, 1vw, 16px);
+  color: var(--dim);
+  font-weight: 650;
+  gap: 6px;
+}
+.day span, .day i { display: block; border-radius: 1px; height: 5px }
+.day span { background: var(--quiet); width: 100% }
+.day i { background: var(--ink) }
+.day.today { font-weight: 850; color: var(--ink) }
+.day.today i { background: var(--red) }
+.day:not(:disabled):hover { color: var(--rust) }
+.transport { gap: clamp(8px, .75vw, 12px); flex: none; padding-right: 3px }
+.replay-button { margin-right: clamp(10px, 1vw, 18px) }
+.speed { width: 56px; padding: 0; font-size: 17px }
+.go { min-width: clamp(142px, 10.4vw, 175px) }
+.reel { gap: 16px; background: #ffe2aa; border-bottom: var(--rule); padding: 5px 15px }
+.reel strong { display: inline-flex; gap: 7px; align-items: center }
+.reel input { flex: 1; width: 0; accent-color: var(--ink); cursor: pointer }
+.reel button { min-width: 34px }
+
+#floor { display: grid; grid-template-columns: minmax(0, 2.07fr) minmax(355px, 1fr) }
+#scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: clamp(20px, 1.8vw, 34px) var(--pad) clamp(18px, 1.5vw, 26px) 0;
+}
+.studio { display: block; width: 100%; margin: auto }
+.bench-tools { min-height: 51px; justify-content: space-between; gap: 16px; margin: clamp(14px, 1.36vw, 24px) .5% 0 }
+.latest { text-align: left; gap: 13px; font-size: clamp(17px, 1.32vw, 21px) }
+.latest .print { width: 36px; transform: rotate(-6deg); box-shadow: 1px 2px 0 #22224d33 }
+.latest b { font-weight: 820; letter-spacing: -.035em }
+.latest small { font-weight: 600 }
+.outage { height: 41px; min-height: 41px; font-size: 15px; flex: none }
+.caution { color: var(--rust) }
+
+#desk {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.45vw, 26px) 0 clamp(14px, 1vw, 20px) var(--pad);
+  border-left: var(--rule);
+  min-width: 0;
+}
+.desk-heading { justify-content: space-between; margin-bottom: clamp(10px, .85vw, 15px) }
+.journal-head { gap: 10px; font: inherit; letter-spacing: inherit }
+.stories { display: flex; flex-direction: column; flex: 1 }
+.record {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+  padding: 7px 0;
+  gap: clamp(11px, 1vw, 17px);
+  text-align: left;
+  min-height: 61px;
+}
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(37px, 2.75vw, 45px);
+  aspect-ratio: 1;
+  color: var(--paper);
+  flex: none;
+}
+.stamp.press {
+  background: var(--red);
+  clip-path: polygon(50% 0,60% 11%,75% 6%,79% 20%,94% 25%,89% 40%,100% 50%,89% 60%,94% 75%,79% 80%,75% 94%,60% 89%,50% 100%,40% 89%,25% 94%,20% 80%,6% 75%,11% 60%,0 50%,11% 40%,6% 25%,20% 20%,25% 6%,40% 11%);
+}
+.stamp.stock { background: #157e79; border-radius: 50% }
+.stamp.booking { background: var(--ink); border-radius: 7px; transform: rotate(-4deg) scale(.9) }
+.stamp.dispatch { background: var(--gold); color: var(--ink); clip-path: polygon(50% 0,95% 23%,95% 77%,50% 100%,5% 77%,5% 23%) }
+.stamp.owner { border: var(--rule); border-radius: 50%; color: var(--ink) }
+.entry { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px }
+.entry b { font-size: clamp(15px, 1.11vw, 18px); font-weight: 820; letter-spacing: -.025em }
+.entry span { font-size: clamp(14px, 1.07vw, 17px); line-height: 1.25; font-weight: 520; letter-spacing: -.018em }
+.record time { font-size: clamp(12px, .9vw, 14px); font-weight: 580; color: var(--dim); text-align: right }
+.full-log { align-self: flex-start; margin-top: clamp(6px, .65vw, 12px) }
+.request, .closing { margin: auto 0; display: flex; gap: clamp(14px, 1.18vw, 20px); flex-direction: column }
+.request p, .closing p { letter-spacing: -.01em; font-size: clamp(15px, 1.1vw, 18px) }
+.request-title { color: var(--rust); gap: 10px }
+.ticket, .job-lead { gap: 21px }
+.ticket .print, .job-lead .print { width: clamp(65px, 5.85vw, 99px); transform: rotate(-5deg); box-shadow: 2px 3px var(--ink); flex: none }
+.ticket h3 { margin-bottom: 5px }
+.ticket b { font-size: 24px; font-weight: 850; letter-spacing: -.05em }
+.ticket span { font-size: 14px }
+.risk { padding: 12px 15px; background: #ffdda4; line-height: 1.35 }
+.decision { display: flex; gap: 15px; margin-bottom: 6px }
+.decision .solid { flex: 1.3 }
+.decision .outline { flex: 1 }
+.read-only { font-weight: 700 }
+.closing { gap: 12px }
+.close-total { font-size: 52px; margin: 8px 0 -12px; color: var(--rust) }
+.closing dl { margin-bottom: 5px }
+.closing .solid { margin-right: 4px }
+
+#accounts {
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: clamp(17px, 1.5vw, 26px) 0;
+}
+.figure {
+  align-items: flex-start;
+  flex-direction: column;
+  padding-left: clamp(20px, 2.45vw, 45px);
+  gap: 4px;
+  border-right: 1px solid #fff1d248;
+}
+.figure:last-child { border: none }
+.figure span { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: clamp(14px, 1.1vw, 18px) }
+.figure b { letter-spacing: -.045em; font-weight: 800; font-size: clamp(31px, 2.5vw, 40px); line-height: 1.05 }
+.figure:hover { color: var(--gold) }
+.figure:focus-visible { outline-color: var(--gold) }
+footer { justify-content: space-between; min-height: 53px }
+footer div { gap: 24px }
+footer span, footer button.quiet { font-size: 14px }
+footer span { color: var(--dim); font-weight: 550 }
+
+dialog {
+  width: min(540px, 92vw);
+  max-height: 85dvh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid;
+  border-radius: 9px;
+  padding: 0 27px 28px;
+  box-shadow: 6px 7px var(--ink);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #19193988 }
+.modal-head {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  padding: 17px 0 14px;
+  border-bottom: var(--rule);
+  gap: 12px;
+  z-index: 1;
+}
+.modal-head button { width: 36px; flex: none }
+.modal-head button:last-child { margin-left: auto }
+.modal-body { padding-top: 21px }
+.modal-body p { margin: 8px 0 16px; line-height: 1.5 }
+.modal-body h3:not(:first-child) { margin-top: 23px }
+.modal-body .ticket { margin: 32px 0 15px }
+.modal-body .ticket .print { width: 64px }
+.modal-body .event-lead { gap: 14px }
+.modal-body .event-lead h3 { margin-top: 0 }
+.modal-body .record { padding: 12px 0 }
+.modal-body .record time { max-width: 55px }
+.transaction, .job { width: 100%; gap: 14px; justify-content: flex-start; padding: 10px 0; text-align: left }
+.transaction strong, .job strong { margin-left: auto; text-align: right; white-space: nowrap }
+.job strong { font-size: 14px }
+.job .print { width: 36px; box-shadow: 1px 2px #22224d42 }
+.crew { display: flex; align-items: flex-start; gap: 15px; margin: 16px 0 }
+.crew p { margin: 0 }
+.job-lead { margin: 3px 0 25px 6px }
+.job-lead p { margin: 6px 0 }
+dl { margin: 16px 0 }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0 }
+dd { font-weight: 820; white-space: nowrap }
+.restart { display: grid; gap: 15px; padding-top: 7px }
+
+.comparison { display: flex; align-items: center; gap: 12px; font-size: 15px; margin: 6px 0; font-variant-numeric: tabular-nums }
+.comparison span { min-width: 78px }
+.comparison div { flex: 1; background: #e8d8ba }
+.comparison i { height: 12px; display: block; background: var(--red) }
+.comparison.actual i { background: var(--ink) }
+.comparison b { min-width: 65px; text-align: right }
+@keyframes proof-handoff {
+  0%, 45% { opacity: 0; transform: translate(279px, 209px) rotate(-13deg) scale(.5) }
+  60% { opacity: 1; transform: translate(120px, 91px) rotate(-10deg) scale(1.02) }
+  66% { transform: translate(120px, 99px) rotate(-7deg) scale(1) }
+  87% { opacity: 1; transform: translate(120px, 99px) rotate(-7deg) scale(1) }
+  100% { opacity: 0; transform: translate(77px, 350px) rotate(-7deg) scale(.45) }
+}
+@keyframes seal {
+  0%, 62% { opacity: 0; transform: scale(2) }
+  67% { opacity: 1; transform: scale(.9) }
+  70%, 100% { opacity: 1; transform: scale(1) }
+}
+@keyframes spin { from { transform: rotate(-255deg) } to { transform: rotate(0) } }
+@keyframes rock { 0%, 75%, 100% { transform: rotate(0) } 37% { transform: rotate(36deg) } }
+@keyframes ink { 0%, 72%, 100% { transform: translate(0, 0) } 33% { transform: translate(18px, 49px) } }
+@media (prefers-reduced-motion: no-preference) {
+  .printing .hand-off { animation: proof-handoff var(--shot) both }
+  .printing .seal { animation: seal var(--shot) both }
+  .printing .spokes { transform-origin: 0 0; animation: spin var(--shot) cubic-bezier(.36,.03,.35,1) both }
+  .printing .platen { transform-origin: 417px 276px; animation: rock var(--shot) ease-in-out both }
+  .printing .rollers { animation: ink var(--shot) ease-in-out both }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none } }
+
+@media (max-width: 1180px) {
+  main { width: 94% }
+  .bar { gap: 24px }
+  .clock { min-width: 7.5em; font-size: 27px }
+  .step-button { padding: 0 10px }
+  .days { gap: 4px }
+  .replay-button { margin-right: 4px }
+  .tools { gap: 18px }
+  .record { min-height: 60px }
+  .entry span { font-size: 14px }
+  #desk { padding-left: 21px }
+  .request { gap: 14px }
+  .request .ticket .print { width: 59px }
+}
+@media (max-width: 990px) {
+  .clock { min-width: auto; font-size: 25px }
+  #mast p { font-size: 14px }
+  .bar { gap: 19px }
+  .replay-button { font-size: 0; gap: 0; min-width: 30px }
+  .go { min-width: 130px; font-size: 16px }
+  #floor { grid-template-columns: minmax(0, 1fr) 315px }
+  #scene { padding-right: 18px }
+  .latest { gap: 8px }
+  .latest small { font-size: 13px }
+  .outage { padding: 0 11px; font-size: 14px }
+  .record { gap: 9px }
+  .stamp { width: 34px }
+  .entry span { font-size: 13px }
+}
+@media (max-width: 840px) {
+  main { width: min(92%, 685px); padding-top: 18px }
+  #mast { flex-wrap: wrap; gap: 11px; padding-bottom: 13px; border-bottom-width: 3px }
+  #mast p { width: 100%; order: 2; font-size: 15px }
+
+
+  .bar { flex-wrap: wrap; min-height: unset; padding: 15px 0 19px; gap: 15px }
+  .clock { font-size: 27px }
+  .days { order: 2; flex: none; width: 100%; max-width: none; gap: 6px }
+  .day { min-height: 31px; font-size: 14px; gap: 4px }
+  .day span, .day i { height: 4px }
+  main { display: flex; flex-direction: column }
+  #floor { display: contents }
+  #desk { order: 2 }
+  #floor.needs-call #desk, #desk:has(.closing) { order: 0 }
+  #accounts { order: 1 }
+  footer { order: 3 }
+  #desk { border-left: none; padding: 17px 0 13px }
+  #floor.needs-call #desk, #desk:has(.closing) { border-top: var(--rule) }
+  footer { margin-top: 8px; padding-top: 5px; border-top: var(--rule) }
+  #scene { padding: 16px 0 }
+  .record { min-height: 63px; gap: 13px }
+  .entry span { font-size: 15px }
+  .entry b { font-size: 16px }
+  .request { padding: 6px 0 13px }
+  .request .ticket { gap: 18px }
+  .request .ticket .print { width: 60px; margin-left: 5px }
+  .stamp { width: 39px }
+  .closing { padding-bottom: 8px }
+  #accounts { grid-template-columns: repeat(3, 1fr); gap: 18px 0 }
+  .figure:nth-child(3n) { border-right: 0 }
+  .reel { padding: 5px 9px; gap: 7px }
+  .reel strong { font-size: 14px }
+}
+@media (max-width: 620px) {
+  h1 { width: min(54%, 242px) }
+  .sign { width: 100% }
+  .tools { gap: 11px }
+  .tools button { font-size: 0; gap: 0; width: 34px }
+  .tools button svg { width: 22px; height: 22px }
+  #mast p { font-size: 14px; max-width: 100% }
+  .bar { display: grid; grid-template-columns: 1fr auto; gap: 14px 12px }
+  .days { grid-column: 2; grid-row: 1; min-width: 38vw; gap: 5px }
+  .day { font-size: 12px; min-width: 24px; min-height: 33px }
+  .clock { font-size: clamp(19px, 5.6vw, 29px); gap: .35em }
+  .transport { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto auto 1fr; gap: 9px }
+  .replay-button { margin-right: 0; width: 39px; border: var(--rule); border-radius: 7px; height: 44px }
+  .step-button { gap: 4px }
+  .step-button svg { width: 16px }
+  .transport .speed { width: 45px; font-size: 16px }
+  .transport .go { min-width: 0; padding: 0 8px; gap: 6px }
+  .transport .speed:first-child { grid-column: 1 / 2 }
+  .transport .speed:first-child + .go { grid-column: 2 / -1 }
+  .reel strong { gap: 3px }
+  .reel .quiet svg { width: 16px }
+  .reel .quiet { gap: 3px; white-space: nowrap }
+  .reel { gap: 1px; padding: 0 6px }
+  .reel button { min-width: 29px }
+  .bench-tools { min-height: 41px; margin-top: 12px; gap: 8px }
+  .latest .print { width: 28px }
+  .latest { font-size: 16px }
+  .latest small { font-size: 12px }
+  .latest > svg:last-child { display: none }
+  .outage { font-size: 13px; height: 40px; min-height: 40px; gap: 6px; padding: 0 10px }
+  .outage svg { width: 16px }
+  .figure { padding-left: 14px }
+  .figure b { font-size: clamp(23px, 6.3vw, 30px) }
+  .figure span { gap: 4px; font-size: 13px }
+  footer div { gap: 12px }
+  footer span, footer button.quiet { font-size: 12px }
+  footer span { max-width: 43% }
+  footer button.quiet { gap: 5px }
+  dialog { padding: 0 18px 18px }
+  .modal-head { padding: 10px 0; gap: 5px }
+  .modal-head h2 { font-size: 22px }
+  .job, .transaction { gap: 10px }
+  .job > svg:last-child { display: none }
+  .job small { font-size: 12px }
+}
+@media (max-width: 370px) {
+  .outage { padding: 0 6px }
+  .outage svg { display: none }
+  .transport { gap: 6px }
+  .figure { padding-left: 10px }
+  .figure span svg { display: none }
+  .day { min-width: 22px }
+  .clock { font-size: 17px }
+  .days { gap: 3px }
+  .job .print { width: 29px }
+  .job, .job strong { font-size: 13px }
+}

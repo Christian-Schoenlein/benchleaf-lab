@@ -8,6 +8,12 @@ Change a channel mid-trip. Compare an adaptive mailboat dispatcher with its orig
 
 [Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/tide-turn/) · [Code and technical notes](tide-turn/README.md)
 
+## [Second Pull](https://christian-schoenlein.github.io/benchleaf-lab/second-pull/)
+
+Run a letterpress shop for a week. Accept or pass on rush work, see who comes back and replay the shift when the press stops.
+
+[Open the demo](https://christian-schoenlein.github.io/benchleaf-lab/second-pull/) · [Code and technical notes](second-pull/README.md) · [90-second walkthrough](https://drive.google.com/file/d/1NMuRyXiaG-13eLXIsJMVBWDy-NOuen3f/view?usp=drivesdk)
+
 ## Running locally
 
 Clone this repository and open a project directory. Follow the short run instructions in its README. No account is needed for the demos.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1d2">
+  <meta name="description" content="Run a simulated letterpress shop for a week. Four agents share the work. You decide which rush orders to take.">
+  <title>Second Pull · Letterpress simulator</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="shop.mjs"></script>
+</head>
+<body>
+  <main>
+    <header id="mast"></header>
+    <p id="notice" role="status" hidden></p>
+    <nav id="controls" aria-label="Shop clock"></nav>
+    <div id="floor">
+      <section id="scene" aria-label="Shop floor"></section>
+      <section id="desk" aria-label="Manager’s desk"></section>
+    </div>
+    <section id="accounts" aria-label="Weekly figures"></section>
+    <footer id="footer"></footer>
+    <div class="sr" id="announcement" role="status"></div>
+  </main>
+  <dialog id="detail" aria-labelledby="modal-heading"></dialog>
+  <noscript>Turn on JavaScript to run this simulated print shop.</noscript>
+</body>
+</html>
